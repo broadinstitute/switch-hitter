@@ -1,0 +1,11 @@
+{
+  "_comment": "Copy this file to local_configs/ and fill in your concrete paths.",
+
+  "SwitchErrorAnalysis.sample_ids": ["SAMPLE_ID_1", "SAMPLE_ID_2"],
+  "SwitchErrorAnalysis.chromosomes": [20],
+  "SwitchErrorAnalysis.eval_base_path": "gs://your-bucket/eval_vcfs",
+  "SwitchErrorAnalysis.eval_vcf_filename": "phased.vcf.gz",
+  "SwitchErrorAnalysis.truth_base_path": "gs://your-bucket/truth",
+  "SwitchErrorAnalysis.truth_vcf_filename": "variants_snv.vcf.gz",
+  "SwitchErrorAnalysis.docker_image": "us-docker.pkg.dev/your-project/switch-hitter/switch-hitter:0.1.0"
+}
