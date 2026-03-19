@@ -6,6 +6,6 @@
   "SwitchErrorAnalysis.eval_base_path": "gs://your-bucket/eval_vcfs",
   "SwitchErrorAnalysis.eval_vcf_filename": "phased.vcf.gz",
   "SwitchErrorAnalysis.truth_base_path": "gs://your-bucket/truth",
-  "SwitchErrorAnalysis.truth_vcf_filename": "variants_snv.vcf.gz",
+  "SwitchErrorAnalysis.truth_vcf_filename": "pav_SAMPLE.vcf.gz",
   "SwitchErrorAnalysis.docker_image": "us-docker.pkg.dev/your-project/switch-hitter/switch-hitter:0.1.0"
 }

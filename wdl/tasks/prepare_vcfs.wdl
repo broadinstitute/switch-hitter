@@ -5,7 +5,7 @@ task PrepareVcf {
         String sample_id
         Int chrom
         String base_path
-        String vcf_filename = "variants_snv.vcf.gz"
+        String vcf_filename  # e.g. "phased.vcf.gz" or "pav_SAMPLE.vcf.gz"
         Boolean snps_only = false
         Boolean pass_only = false
 
@@ -16,15 +16,18 @@ task PrepareVcf {
         Int cpu = 1
     }
 
-    String remote_vcf = "~{base_path}/~{sample_id}/~{vcf_filename}"
     String output_vcf = "~{label}_~{sample_id}_chr~{chrom}.vcf.gz"
 
     command <<<
         set -euo pipefail
 
+        # Resolve vcf_filename template: replace literal SAMPLE with sample_id
+        RESOLVED_FILENAME=$(echo "~{vcf_filename}" | sed "s/SAMPLE/~{sample_id}/g")
+        REMOTE_VCF="~{base_path}/~{sample_id}/${RESOLVED_FILENAME}"
+
         # Copy VCF locally
-        gsutil cp ~{remote_vcf} input.vcf.gz
-        gsutil cp ~{remote_vcf}.tbi input.vcf.gz.tbi 2>/dev/null || \
+        gsutil cp "${REMOTE_VCF}" input.vcf.gz
+        gsutil cp "${REMOTE_VCF}.tbi" input.vcf.gz.tbi 2>/dev/null || \
             bcftools index -t input.vcf.gz
 
         bcftools view \

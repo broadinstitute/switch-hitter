@@ -10,10 +10,12 @@ workflow SwitchErrorAnalysis {
         Array[Int] chromosomes = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]
 
         # Both callsets: base_path/{sample_id}/{vcf_filename}
+        # vcf_filename supports SAMPLE as a placeholder for the sample ID
+        # e.g. "pav_SAMPLE.vcf.gz" resolves to "pav_1000234.vcf.gz"
         String eval_base_path
-        String eval_vcf_filename = "variants_snv.vcf.gz"
+        String eval_vcf_filename = "phased.vcf.gz"
         String truth_base_path
-        String truth_vcf_filename = "variants_snv.vcf.gz"
+        String truth_vcf_filename = "pav_SAMPLE.vcf.gz"
 
         String docker_image
     }

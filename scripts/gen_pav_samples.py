@@ -53,6 +53,8 @@ def main():
                         help="Chromosomes to include (default: 1-22)")
     parser.add_argument("--output-dir", required=True, type=Path,
                         help="Output directory for manifest files")
+    parser.add_argument("--max-samples", type=int, default=None,
+                        help="Limit to first N samples (useful for pilot runs)")
     parser.add_argument("--spot-check", type=int, default=5,
                         help="Number of samples to spot-check for PAV VCF existence")
     args = parser.parse_args()
@@ -68,9 +70,13 @@ def main():
         print("ERROR: No samples found", file=sys.stderr)
         sys.exit(1)
 
+    if args.max_samples:
+        sample_ids = sample_ids[:args.max_samples]
+        print(f"Limited to first {args.max_samples} samples", file=sys.stderr)
+
     # Spot-check
     for sid in sample_ids[:args.spot_check]:
-        vcf_path = f"{args.pav_base.rstrip('/')}/{sid}/variants_snv.vcf.gz"
+        vcf_path = f"{args.pav_base.rstrip('/')}/{sid}/pav_{sid}.vcf.gz"
         result = subprocess.run(["gsutil", "ls", vcf_path], capture_output=True, text=True)
         status = "OK" if result.returncode == 0 else "MISSING"
         print(f"  {sid}: {status}", file=sys.stderr)
