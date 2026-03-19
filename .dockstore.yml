@@ -1,0 +1,12 @@
+version: 1.2
+
+workflows:
+  - name: switch-error-analysis
+    subclass: WDL
+    primaryDescriptorPath: /wdl/switch_error_analysis.wdl
+    topic: Compare phasing accuracy between two callsets and measure switch error rates
+
+  - name: extract-eval-vcfs
+    subclass: WDL
+    primaryDescriptorPath: /wdl/extract_eval_vcfs.wdl
+    topic: Extract single-sample VCFs from per-chromosome MatrixTables via hailrunner
